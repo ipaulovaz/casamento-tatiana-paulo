@@ -249,6 +249,13 @@ footer p{color:var(--muted)}
 .item .btn{flex:none}
 .items .room{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:18px 0 2px}
 .item .sug{display:block;width:max-content;font-size:.8rem;font-weight:400;color:var(--muted)}
+.item .meta{display:block;font-size:.8rem;font-weight:400;color:var(--muted)}
+.item .meta b{font-weight:600;color:var(--ink)}
+.item .meta a{color:inherit}
+.item.done .meta b{color:var(--muted)}
+.qr{background:#fff;padding:6px;border-radius:12px;width:max-content;margin-top:4px}
+.qr svg{display:block}
+#c_rmWhoNote.warn{color:var(--grena)}
 .bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .bingo button{aspect-ratio:1;font:inherit;font-size:.84rem;font-weight:500;line-height:1.25;padding:8px;border-radius:18px;border:0;background:var(--surface2);color:var(--ink);cursor:pointer;overflow-wrap:anywhere;transition:transform .15s,background .15s}
 .bingo button:hover{transform:scale(1.03)}
@@ -541,7 +548,7 @@ footer p{color:var(--muted)}
       <p class="label eyebrow">Chá de panela de</p>
       <h1 class="names">Tatiana <span class="amp">&amp;</span> Paulo</h1>
       <p class="date">20 · 02 · 2027</p>
-      <p class="where">Sábado, às 15h · Condomínio Parque das Águas, Alcântara</p>
+      <p class="where">Sábado, às 15h · Salão Itapuaçu, Condomínio Parque das Águas, Alcântara</p>
       <a class="btn" href="#c_presenca" data-go>Confirmar presença</a>
     </div>
   </div>
@@ -613,7 +620,7 @@ footer p{color:var(--muted)}
   <div class="sec-head"><span class="label">Para se programar</span><h2>O chá</h2></div>
   <div class="facts" style="max-width:44rem">
     <div class="fact"><span class="label">Quando</span><span>Sábado, 20 de fevereiro de 2027, às 15h</span></div>
-    <div class="fact"><span class="label">Onde</span><span>Condomínio Parque das Águas<br>Estrada dos Menezes, 400, Alcântara, São Gonçalo, RJ
+    <div class="fact"><span class="label">Onde</span><span>Salão Itapuaçu<br>Condomínio Parque das Águas<br>Estrada dos Menezes, 400, Alcântara, São Gonçalo, RJ
       <span class="row" style="margin-top:12px"><a class="btn sm" id="c_mapLink" target="_blank" rel="noopener">Abrir no Google Maps</a><button class="btn ghost sm" id="c_copyAddr" type="button">Copiar endereço</button></span></span></div>
     <div class="fact"><span class="label">Traje</span><span>À vontade, mas pedimos com carinho que ninguém vá de branco. Essa cor fica reservada aos noivos.
           <span class="swatches" aria-label="Cor que pedimos para evitar"><span class="sw"><i style="background:#FFFFFF"></i>branco</span></span>
@@ -677,7 +684,11 @@ footer p{color:var(--muted)}
     <h3 id="c_rmTitle">Reservar item</h3>
     <p class="note" id="c_rmSub" style="margin-block:4px 16px"></p>
     <div id="c_rmForm" style="display:grid;gap:16px">
-      <div class="field"><label for="c_rmName">Seu nome e sobrenome</label><input id="c_rmName" type="text" autocomplete="name"></div>
+      <div class="field" id="c_rmNameBox"><label for="c_rmName">Seu nome e sobrenome</label><input id="c_rmName" type="text" autocomplete="name"></div>
+      <fieldset id="c_rmWho" hidden><legend>De quem é o presente?</legend>
+        <div class="choices" id="c_rmWhoList"></div>
+        <span class="note" id="c_rmWhoNote"></span>
+      </fieldset>
       <fieldset><legend>Como você vai dar o presente?</legend>
         <div class="choices" id="c_rmPay">
           <label><input type="radio" name="c_pay" value="levar" checked><span>Vou comprar e levar no dia</span></label>
@@ -685,12 +696,15 @@ footer p{color:var(--muted)}
           <label><input type="radio" name="c_pay" value="cartao"><span>Cartão de crédito</span></label>
         </div>
       </fieldset>
-      <div class="field" id="c_rmPix" hidden><span class="label" style="color:var(--muted)">Chave Pix (aleatória)</span>
-        <div class="pix"><input id="c_rmPixKey" type="text" readonly aria-label="Chave Pix"><button class="btn sm" id="c_rmPixCopy" type="button">Copiar</button></div>
+      <div class="field" id="c_rmPix" hidden><span class="label" style="color:var(--muted)" id="c_rmPixLabel">Pix copia e cola</span>
+        <div class="pix"><input id="c_rmPixCode" type="text" readonly aria-label="Pix copia e cola"><button class="btn sm" id="c_rmPixCodeCopy" type="button">Copiar</button></div>
         <span class="note" id="c_rmPixNote"></span>
+        <div class="qr" id="c_rmQr"></div>
+        <span class="label" style="color:var(--muted);margin-top:6px">Ou a chave Pix (aleatória)</span>
+        <div class="pix"><input id="c_rmPixKey" type="text" readonly aria-label="Chave Pix"><button class="btn sm" id="c_rmPixCopy" type="button">Copiar</button></div>
       </div>
       <div class="field" id="c_rmCard" hidden>
-        <a class="btn ghost sm" id="c_rmCardLink" target="_blank" rel="noopener" style="width:max-content">Pagar com cartão</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost sm" id="c_rmCardLink" target="_blank" rel="noopener" style="width:max-content">Pagar com cartão</a><button class="btn ghost sm" id="c_rmCardCopy" type="button">Copiar valor</button></div>
         <span class="note" id="c_rmCardNote"></span>
       </div>
       <button class="btn" id="c_rmDone" type="button">Reservar</button>
@@ -743,70 +757,66 @@ var QUIZ = [
   {q:"Quem toma a decisão na hora de escolher o restaurante?", o:["Tatiana","Paulo","Ninguém, ficam uma hora indecisos"], a:2}
 ];
 var ITEMS = [
-  {"id": "coz-jogo-de-panelas", "room": "Cozinha", "name": "Jogo de panelas", "url": "https://www.mercadolivre.com.br/jogo-de-panelas-tramontina-loreto-10-pecas-antiaderente-cor-grafite/p/MLB32855325"},
-  {"id": "coz-frigideiras", "room": "Cozinha", "name": "Frigideiras", "url": "https://lista.mercadolivre.com.br/kit-frigideiras-antiaderente-tramontina"},
-  {"id": "coz-panela-de-pressao", "room": "Cozinha", "name": "Panela de pressão", "url": "https://lista.mercadolivre.com.br/panela-de-pressao-inox-4-5-litros"},
-  {"id": "coz-chaleira", "room": "Cozinha", "name": "Chaleira", "url": "https://lista.mercadolivre.com.br/chaleira-inox-com-apito"},
-  {"id": "coz-assadeiras-e-formas", "room": "Cozinha", "name": "Assadeiras e formas", "url": "https://lista.mercadolivre.com.br/kit-assadeiras-formas-antiaderente-bolo-pizza-pudim"},
-  {"id": "coz-escorredor-de-macarrao", "room": "Cozinha", "name": "Escorredor de macarrão", "url": "https://lista.mercadolivre.com.br/escorredor-de-macarrao-inox"},
-  {"id": "coz-peneiras", "room": "Cozinha", "name": "Peneiras", "url": "https://lista.mercadolivre.com.br/kit-peneiras-inox"},
-  {"id": "coz-facas", "room": "Cozinha", "name": "Facas", "url": "https://lista.mercadolivre.com.br/jogo-de-facas-tramontina-plenus-suporte-madeira"},
-  {"id": "coz-tabua-de-corte", "room": "Cozinha", "name": "Tábua de corte", "url": "https://lista.mercadolivre.com.br/tabua-de-corte-teca"},
-  {"id": "coz-utensilios", "room": "Cozinha", "name": "Utensílios", "url": "https://lista.mercadolivre.com.br/conjunto-utensilios-bambu-cozinha"},
-  {"id": "coz-ralador", "room": "Cozinha", "name": "Ralador", "url": "https://lista.mercadolivre.com.br/ralador-inox-4-faces"},
-  {"id": "coz-abridor-e-saca-rolhas", "room": "Cozinha", "name": "Abridor e saca-rolhas", "url": "https://lista.mercadolivre.com.br/kit-abridor-de-latas-saca-rolhas-inox"},
-  {"id": "coz-espremedor", "room": "Cozinha", "name": "Espremedor", "url": "https://lista.mercadolivre.com.br/espremedor-de-alho-e-limao-inox"},
-  {"id": "coz-saladeiras-e-tigelas", "room": "Cozinha", "name": "Saladeiras e tigelas", "url": "https://lista.mercadolivre.com.br/jogo-tigelas-saladeira-bambu"},
-  {"id": "coz-potes-hermeticos", "room": "Cozinha", "name": "Potes herméticos", "url": "https://lista.mercadolivre.com.br/kit-potes-hermeticos-tampa-bambu"},
-  {"id": "coz-jarra-e-garrafa-termica", "room": "Cozinha", "name": "Jarra e garrafa térmica", "url": "https://lista.mercadolivre.com.br/jarra-de-vidro-tampa-bambu"},
-  {"id": "coz-garrafa-termica", "room": "Cozinha", "name": "Garrafa térmica", "url": "https://lista.mercadolivre.com.br/garrafa-termica-inox-1-litro"},
-  {"id": "coz-escorredor-de-louca", "room": "Cozinha", "name": "Escorredor de louça", "url": "https://lista.mercadolivre.com.br/escorredor-de-louca-bambu"},
-  {"id": "coz-descanso-de-panela", "room": "Cozinha", "name": "Descanso de panela", "url": "https://lista.mercadolivre.com.br/descanso-de-panela-bambu"},
-  {"id": "coz-panos-de-prato", "room": "Cozinha", "name": "Panos de prato", "url": "https://lista.mercadolivre.com.br/kit-panos-de-prato-algodao-cru"},
-  {"id": "coz-lixeira", "room": "Cozinha", "name": "Lixeira", "url": "https://lista.mercadolivre.com.br/lixeira-inox-pedal-cozinha"},
-  {"id": "ele-air-fryer", "room": "Eletros", "name": "Air fryer", "url": "https://lista.mercadolivre.com.br/air-fryer-mondial-afn-40-bi"},
-  {"id": "ele-liquidificador", "room": "Eletros", "name": "Liquidificador", "url": "https://lista.mercadolivre.com.br/liquidificador-oster-oliq610"},
-  {"id": "ele-batedeira", "room": "Eletros", "name": "Batedeira", "url": "https://lista.mercadolivre.com.br/batedeira-planetaria-mondial-bp-03"},
-  {"id": "ele-mixer-processador", "room": "Eletros", "name": "Mixer / processador", "url": "https://lista.mercadolivre.com.br/mixer-3-em-1-inox"},
-  {"id": "ele-cafeteira", "room": "Eletros", "name": "Cafeteira", "url": "https://lista.mercadolivre.com.br/cafeteira-mondial-dolce-arome-c-30"},
-  {"id": "ele-sanduicheira-grill", "room": "Eletros", "name": "Sanduicheira/grill", "url": "https://lista.mercadolivre.com.br/sanduicheira-mondial-premium-s-07"},
-  {"id": "ele-micro-ondas", "room": "Eletros", "name": "Micro-ondas", "url": "https://lista.mercadolivre.com.br/micro-ondas-midea-20-litros"},
-  {"id": "ele-ferro-de-passar", "room": "Eletros", "name": "Ferro de passar", "url": "https://lista.mercadolivre.com.br/ferro-de-passar-a-vapor-philips-walita"},
-  {"id": "mes-jogo-de-pratos", "room": "Mesa", "name": "Jogo de pratos", "url": "https://lista.mercadolivre.com.br/jogo-de-pratos-ceramica-bege-18-pecas"},
-  {"id": "mes-copos", "room": "Mesa", "name": "Copos", "url": "https://lista.mercadolivre.com.br/jogo-12-copos-vidro-liso"},
-  {"id": "mes-tacas", "room": "Mesa", "name": "Taças", "url": "https://lista.mercadolivre.com.br/jogo-tacas-vidro-vinho-agua"},
-  {"id": "mes-talheres", "room": "Mesa", "name": "Talheres", "url": "https://lista.mercadolivre.com.br/faqueiro-tramontina-buzios-24-pecas"},
-  {"id": "mes-xicaras-e-canecas", "room": "Mesa", "name": "Xícaras e canecas", "url": "https://lista.mercadolivre.com.br/jogo-canecas-ceramica-fosca"},
-  {"id": "mes-travessas", "room": "Mesa", "name": "Travessas", "url": "https://lista.mercadolivre.com.br/kit-travessas-ceramica-refratarias"},
-  {"id": "mes-petisqueira", "room": "Mesa", "name": "Petisqueira", "url": "https://lista.mercadolivre.com.br/petisqueira-madeira-tabua-de-servir"},
-  {"id": "mes-jogo-americano-e-sousplat", "room": "Mesa", "name": "Jogo americano e sousplat", "url": "https://lista.mercadolivre.com.br/jogo-americano-sousplat-fibra-natural-palha"},
-  {"id": "mes-toalha-de-mesa-caminho", "room": "Mesa", "name": "Toalha de mesa / caminho", "url": "https://lista.mercadolivre.com.br/caminho-de-mesa-linho-cru"},
-  {"id": "mes-porta-guardanapos", "room": "Mesa", "name": "Porta-guardanapos", "url": "https://lista.mercadolivre.com.br/porta-guardanapo-bambu"},
-  {"id": "ban-toalhas", "room": "Banheiro", "name": "Toalhas", "url": "https://lista.mercadolivre.com.br/jogo-de-toalhas-banho-verde-oliva"},
-  {"id": "ban-tapete-de-banheiro", "room": "Banheiro", "name": "Tapete de banheiro", "url": "https://lista.mercadolivre.com.br/tapete-banheiro-algodao-bege-antiderrapante"},
-  {"id": "ban-cesto-de-roupa", "room": "Banheiro", "name": "Cesto de roupa", "url": "https://lista.mercadolivre.com.br/cesto-de-roupa-bambu"},
-  {"id": "ban-lixeira", "room": "Banheiro", "name": "Lixeira", "url": "https://lista.mercadolivre.com.br/lixeira-banheiro-tampa"},
-  {"id": "ban-porta-escova-e-saboneteira", "room": "Banheiro", "name": "Porta-escova e saboneteira", "url": "https://lista.mercadolivre.com.br/kit-banheiro-bambu-porta-escova-saboneteira"},
-  {"id": "ban-cortina-de-box", "room": "Banheiro", "name": "Cortina de box", "url": "https://lista.mercadolivre.com.br/cortina-de-box-tecido-off-white"},
-  {"id": "qua-jogo-de-lencol", "room": "Quarto", "name": "Jogo de lençol", "url": "https://lista.mercadolivre.com.br/jogo-de-cama-casal-100-algodao-bege"},
-  {"id": "qua-edredom-colcha", "room": "Quarto", "name": "Edredom/colcha", "url": "https://lista.mercadolivre.com.br/edredom-casal-queen-bege"},
-  {"id": "qua-travesseiros", "room": "Quarto", "name": "Travesseiros", "url": "https://lista.mercadolivre.com.br/travesseiro-nasa-par"},
-  {"id": "qua-protetor-de-colchao-travesseiro", "room": "Quarto", "name": "Protetor de colchão/travesseiro", "url": "https://lista.mercadolivre.com.br/protetor-de-colchao-impermeavel-casal"},
-  {"id": "qua-manta-e-almofadas", "room": "Quarto", "name": "Manta e almofadas", "url": "https://lista.mercadolivre.com.br/manta-sofa-verde-oliva"},
-  {"id": "qua-capas-de-almofada", "room": "Quarto", "name": "Capas de almofada", "url": "https://lista.mercadolivre.com.br/capa-de-almofada-veludo-terracota"},
-  {"id": "qua-cabides", "room": "Quarto", "name": "Cabides", "url": "https://lista.mercadolivre.com.br/kit-cabides-madeira-12-pecas"},
-  {"id": "qua-organizadores-de-gaveta", "room": "Quarto", "name": "Organizadores de gaveta", "url": "https://lista.mercadolivre.com.br/kit-organizadores-de-gaveta-tecido"},
-  {"id": "qua-cortina", "room": "Quarto", "name": "Cortina", "url": "https://lista.mercadolivre.com.br/cortina-linho-cru-quarto"},
-  {"id": "lav-varal", "room": "Lavanderia", "name": "Varal", "url": "https://lista.mercadolivre.com.br/varal-de-chao-mor-slim"},
-  {"id": "lav-tabua-de-passar", "room": "Lavanderia", "name": "Tábua de passar", "url": "https://lista.mercadolivre.com.br/tabua-de-passar-roupa"},
-  {"id": "lav-cestos-e-baldes", "room": "Lavanderia", "name": "Cestos e baldes", "url": "https://lista.mercadolivre.com.br/cesto-organizador-palha"},
-  {"id": "lav-vassoura-rodo-e-pa", "room": "Lavanderia", "name": "Vassoura, rodo e pá", "url": "https://lista.mercadolivre.com.br/kit-vassoura-rodo-pa"},
-  {"id": "lav-pregadores", "room": "Lavanderia", "name": "Pregadores", "url": "https://lista.mercadolivre.com.br/pregadores-madeira"},
-  {"id": "sal-tapete-de-juta", "room": "Sala", "name": "Tapete de juta", "url": "https://lista.mercadolivre.com.br/tapete-de-juta"},
-  {"id": "sal-pendente", "room": "Sala", "name": "Pendente", "url": "https://lista.mercadolivre.com.br/luminaria-pendente-palha"},
-  {"id": "sal-vasos-e-cachepos", "room": "Sala", "name": "Vasos e cachepôs", "url": "https://lista.mercadolivre.com.br/cachepo-ceramica-terracota"},
-  {"id": "sal-porta-retratos", "room": "Sala", "name": "Porta-retratos", "url": "https://lista.mercadolivre.com.br/porta-retrato-madeira-clara"},
-  {"id": "sal-capacho", "room": "Sala", "name": "Capacho", "url": "https://lista.mercadolivre.com.br/capacho-fibra-de-coco"}
+  {"id": "coz-jogo-de-panelas", "room": "Cozinha", "name": "Jogo de panelas", "price": 450, "url": "https://www.mercadolivre.com.br/jogo-de-panelas-tramontina-loreto-10-pecas-antiaderente-cor-grafite/p/MLB32855325"},
+  {"id": "coz-frigideiras", "room": "Cozinha", "name": "Frigideiras", "price": 150, "url": "https://lista.mercadolivre.com.br/kit-frigideiras-antiaderente-tramontina"},
+  {"id": "coz-panela-de-pressao", "room": "Cozinha", "name": "Panela de pressão", "price": 200, "url": "https://lista.mercadolivre.com.br/panela-de-pressao-inox-4-5-litros"},
+  {"id": "coz-chaleira", "room": "Cozinha", "name": "Chaleira", "price": 80, "url": "https://lista.mercadolivre.com.br/chaleira-inox-com-apito"},
+  {"id": "coz-assadeiras-e-formas", "room": "Cozinha", "name": "Assadeiras e formas", "price": 120, "url": "https://lista.mercadolivre.com.br/kit-assadeiras-formas-antiaderente-bolo-pizza-pudim"},
+  {"id": "coz-escorredor-de-macarrao", "room": "Cozinha", "name": "Escorredor de macarrão", "price": 60, "url": "https://lista.mercadolivre.com.br/escorredor-de-macarrao-inox"},
+  {"id": "coz-peneiras", "room": "Cozinha", "name": "Peneiras e ralador", "price": 90, "url": "https://lista.mercadolivre.com.br/kit-peneiras-inox", "url2": "https://lista.mercadolivre.com.br/ralador-inox-4-faces"},
+  {"id": "coz-facas", "room": "Cozinha", "name": "Facas", "price": 130, "url": "https://lista.mercadolivre.com.br/jogo-de-facas-tramontina-plenus-suporte-madeira"},
+  {"id": "coz-tabua-de-corte", "room": "Cozinha", "name": "Tábua de corte", "price": 110, "url": "https://lista.mercadolivre.com.br/tabua-de-corte-teca"},
+  {"id": "coz-utensilios", "room": "Cozinha", "name": "Utensílios", "price": 70, "url": "https://lista.mercadolivre.com.br/conjunto-utensilios-bambu-cozinha"},
+  {"id": "coz-abridor-e-saca-rolhas", "room": "Cozinha", "name": "Abridor e saca-rolhas", "price": 50, "url": "https://lista.mercadolivre.com.br/kit-abridor-de-latas-saca-rolhas-inox"},
+  {"id": "coz-espremedor", "room": "Cozinha", "name": "Espremedor", "price": 50, "url": "https://lista.mercadolivre.com.br/espremedor-de-alho-e-limao-inox"},
+  {"id": "coz-saladeiras-e-tigelas", "room": "Cozinha", "name": "Saladeiras e tigelas", "price": 90, "url": "https://lista.mercadolivre.com.br/jogo-tigelas-saladeira-bambu"},
+  {"id": "coz-potes-hermeticos", "room": "Cozinha", "name": "Potes herméticos", "price": 130, "url": "https://lista.mercadolivre.com.br/kit-potes-hermeticos-tampa-bambu"},
+  {"id": "coz-jarra-e-garrafa-termica", "room": "Cozinha", "name": "Jarra e garrafa térmica", "price": 60, "url": "https://lista.mercadolivre.com.br/jarra-de-vidro-tampa-bambu"},
+  {"id": "coz-garrafa-termica", "room": "Cozinha", "name": "Garrafa térmica", "price": 100, "url": "https://lista.mercadolivre.com.br/garrafa-termica-inox-1-litro"},
+  {"id": "coz-escorredor-de-louca", "room": "Cozinha", "name": "Escorredor de louça", "price": 120, "url": "https://lista.mercadolivre.com.br/escorredor-de-louca-bambu"},
+  {"id": "coz-panos-de-prato", "room": "Cozinha", "name": "Panos de prato e descanso de panela", "price": 100, "url": "https://lista.mercadolivre.com.br/kit-panos-de-prato-algodao-cru", "url2": "https://lista.mercadolivre.com.br/descanso-de-panela-bambu"},
+  {"id": "coz-lixeira", "room": "Cozinha", "name": "Lixeira", "price": 150, "url": "https://lista.mercadolivre.com.br/lixeira-inox-pedal-cozinha"},
+  {"id": "ele-air-fryer", "room": "Eletros", "name": "Air fryer", "price": 350, "url": "https://lista.mercadolivre.com.br/air-fryer-mondial-afn-40-bi"},
+  {"id": "ele-liquidificador", "room": "Eletros", "name": "Liquidificador", "price": 250, "url": "https://lista.mercadolivre.com.br/liquidificador-oster-oliq610"},
+  {"id": "ele-batedeira", "room": "Eletros", "name": "Batedeira", "price": 350, "url": "https://lista.mercadolivre.com.br/batedeira-planetaria-mondial-bp-03"},
+  {"id": "ele-mixer-processador", "room": "Eletros", "name": "Mixer / processador", "price": 200, "url": "https://lista.mercadolivre.com.br/mixer-3-em-1-inox"},
+  {"id": "ele-cafeteira", "room": "Eletros", "name": "Cafeteira", "price": 130, "url": "https://lista.mercadolivre.com.br/cafeteira-mondial-dolce-arome-c-30"},
+  {"id": "ele-sanduicheira-grill", "room": "Eletros", "name": "Sanduicheira/grill", "price": 120, "url": "https://lista.mercadolivre.com.br/sanduicheira-mondial-premium-s-07"},
+  {"id": "ele-micro-ondas", "room": "Eletros", "name": "Micro-ondas", "price": 550, "url": "https://lista.mercadolivre.com.br/micro-ondas-midea-20-litros"},
+  {"id": "ele-ferro-de-passar", "room": "Eletros", "name": "Ferro de passar", "price": 180, "url": "https://lista.mercadolivre.com.br/ferro-de-passar-a-vapor-philips-walita"},
+  {"id": "mes-jogo-de-pratos", "room": "Mesa", "name": "Jogo de pratos", "price": 300, "url": "https://lista.mercadolivre.com.br/jogo-de-pratos-ceramica-bege-18-pecas"},
+  {"id": "mes-copos", "room": "Mesa", "name": "Copos", "price": 80, "url": "https://lista.mercadolivre.com.br/jogo-12-copos-vidro-liso"},
+  {"id": "mes-tacas", "room": "Mesa", "name": "Taças", "price": 120, "url": "https://lista.mercadolivre.com.br/jogo-tacas-vidro-vinho-agua"},
+  {"id": "mes-talheres", "room": "Mesa", "name": "Talheres", "price": 150, "url": "https://lista.mercadolivre.com.br/faqueiro-tramontina-buzios-24-pecas"},
+  {"id": "mes-xicaras-e-canecas", "room": "Mesa", "name": "Xícaras e canecas", "price": 120, "url": "https://lista.mercadolivre.com.br/jogo-canecas-ceramica-fosca"},
+  {"id": "mes-travessas", "room": "Mesa", "name": "Travessas", "price": 150, "url": "https://lista.mercadolivre.com.br/kit-travessas-ceramica-refratarias"},
+  {"id": "mes-petisqueira", "room": "Mesa", "name": "Petisqueira", "price": 80, "url": "https://lista.mercadolivre.com.br/petisqueira-madeira-tabua-de-servir"},
+  {"id": "mes-jogo-americano-e-sousplat", "room": "Mesa", "name": "Jogo americano e sousplat", "price": 150, "url": "https://lista.mercadolivre.com.br/jogo-americano-sousplat-fibra-natural-palha"},
+  {"id": "mes-toalha-de-mesa-caminho", "room": "Mesa", "name": "Caminho de mesa e porta-guardanapos", "price": 110, "url": "https://lista.mercadolivre.com.br/caminho-de-mesa-linho-cru", "url2": "https://lista.mercadolivre.com.br/porta-guardanapo-bambu"},
+  {"id": "ban-toalhas", "room": "Banheiro", "name": "Toalhas", "price": 180, "url": "https://lista.mercadolivre.com.br/jogo-de-toalhas-banho-verde-oliva"},
+  {"id": "ban-tapete-de-banheiro", "room": "Banheiro", "name": "Tapete de banheiro", "price": 60, "url": "https://lista.mercadolivre.com.br/tapete-banheiro-algodao-bege-antiderrapante"},
+  {"id": "ban-cesto-de-roupa", "room": "Banheiro", "name": "Cesto de roupa", "price": 120, "url": "https://lista.mercadolivre.com.br/cesto-de-roupa-bambu"},
+  {"id": "ban-lixeira", "room": "Banheiro", "name": "Lixeira", "price": 60, "url": "https://lista.mercadolivre.com.br/lixeira-banheiro-tampa"},
+  {"id": "ban-porta-escova-e-saboneteira", "room": "Banheiro", "name": "Porta-escova e saboneteira", "price": 70, "url": "https://lista.mercadolivre.com.br/kit-banheiro-bambu-porta-escova-saboneteira"},
+  {"id": "ban-cortina-de-box", "room": "Banheiro", "name": "Cortina de box", "price": 70, "url": "https://lista.mercadolivre.com.br/cortina-de-box-tecido-off-white"},
+  {"id": "qua-jogo-de-lencol", "room": "Quarto", "name": "Jogo de lençol", "price": 200, "url": "https://lista.mercadolivre.com.br/jogo-de-cama-casal-100-algodao-bege"},
+  {"id": "qua-edredom-colcha", "room": "Quarto", "name": "Edredom/colcha", "price": 250, "url": "https://lista.mercadolivre.com.br/edredom-casal-queen-bege"},
+  {"id": "qua-travesseiros", "room": "Quarto", "name": "Travesseiros", "price": 120, "url": "https://lista.mercadolivre.com.br/travesseiro-nasa-par"},
+  {"id": "qua-protetor-de-colchao-travesseiro", "room": "Quarto", "name": "Protetor de colchão/travesseiro", "price": 100, "url": "https://lista.mercadolivre.com.br/protetor-de-colchao-impermeavel-casal"},
+  {"id": "qua-manta-e-almofadas", "room": "Quarto", "name": "Manta e almofadas", "price": 100, "url": "https://lista.mercadolivre.com.br/manta-sofa-verde-oliva"},
+  {"id": "qua-capas-de-almofada", "room": "Quarto", "name": "Capas de almofada", "price": 80, "url": "https://lista.mercadolivre.com.br/capa-de-almofada-veludo-terracota"},
+  {"id": "qua-cabides", "room": "Quarto", "name": "Cabides", "price": 80, "url": "https://lista.mercadolivre.com.br/kit-cabides-madeira-12-pecas"},
+  {"id": "qua-organizadores-de-gaveta", "room": "Quarto", "name": "Organizadores de gaveta", "price": 60, "url": "https://lista.mercadolivre.com.br/kit-organizadores-de-gaveta-tecido"},
+  {"id": "qua-cortina", "room": "Quarto", "name": "Cortina", "price": 150, "url": "https://lista.mercadolivre.com.br/cortina-linho-cru-quarto"},
+  {"id": "lav-varal", "room": "Lavanderia", "name": "Varal e pregadores", "price": 180, "url": "https://lista.mercadolivre.com.br/varal-de-chao-mor-slim", "url2": "https://lista.mercadolivre.com.br/pregadores-madeira"},
+  {"id": "lav-tabua-de-passar", "room": "Lavanderia", "name": "Tábua de passar", "price": 180, "url": "https://lista.mercadolivre.com.br/tabua-de-passar-roupa"},
+  {"id": "lav-cestos-e-baldes", "room": "Lavanderia", "name": "Cestos e baldes", "price": 80, "url": "https://lista.mercadolivre.com.br/cesto-organizador-palha"},
+  {"id": "lav-vassoura-rodo-e-pa", "room": "Lavanderia", "name": "Vassoura, rodo e pá", "price": 70, "url": "https://lista.mercadolivre.com.br/kit-vassoura-rodo-pa"},
+  {"id": "sal-tapete-de-juta", "room": "Sala", "name": "Tapete de juta", "price": 250, "url": "https://lista.mercadolivre.com.br/tapete-de-juta"},
+  {"id": "sal-pendente", "room": "Sala", "name": "Pendente", "price": 150, "url": "https://lista.mercadolivre.com.br/luminaria-pendente-palha"},
+  {"id": "sal-vasos-e-cachepos", "room": "Sala", "name": "Vasos e cachepôs", "price": 70, "url": "https://lista.mercadolivre.com.br/cachepo-ceramica-terracota"},
+  {"id": "sal-porta-retratos", "room": "Sala", "name": "Porta-retratos", "price": 50, "url": "https://lista.mercadolivre.com.br/porta-retrato-madeira-clara"},
+  {"id": "sal-capacho", "room": "Sala", "name": "Capacho", "price": 60, "url": "https://lista.mercadolivre.com.br/capacho-fibra-de-coco"}
 ];
 
 /* ================= UTILIDADES ================= */
@@ -901,7 +911,7 @@ var myCode=lsGet("tp-c")||"",me=null;
   try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}   // tira o código da barra de endereço
 })();
 var PREVIEW_ME={ok:true,eu:{id:"0",nome:"Convidado Teste",cha:"sim",casamento:"sim"},
-  deps:[{id:"01",nome:"Dependente Um",cha:"sim",casamento:"sim"},{id:"02",nome:"Dependente Dois",cha:"sim",casamento:"não"}]};
+  deps:[{id:"01",nome:"Dependente Um",cha:"sim",casamento:"sim"},{id:"02",nome:"Dependente Dois",cha:"sim",casamento:"não",crianca:true}]};
 function loadMe(){   // objeto = achou · false = link inválido · null = sem link ou sem conexão
   if(!myCode)return Promise.resolve(null);
   var p=API_URL?apiGet({acao:"eu",cod:myCode}):Promise.resolve(myCode==="teste"?PREVIEW_ME:{ok:false});
@@ -974,7 +984,7 @@ function copyText(txt,btn,input){
 }
 $("#copyAddr").addEventListener("click",function(){copyText(ADDRESS,this)});
 $("#c_mapLink").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CHA_ADDRESS);
-$("#c_copyAddr").addEventListener("click",function(){copyText(CHA_ADDRESS,this)});
+$("#c_copyAddr").addEventListener("click",function(){copyText("Salão Itapuaçu, "+CHA_ADDRESS,this)});
 $("#pixKey").value=PIX_KEY;$("#c_pixKey").value=PIX_KEY;
 $("#pixCopy").addEventListener("click",function(){copyText(PIX_KEY,this,$("#pixKey"))});
 $("#c_pixCopy").addEventListener("click",function(){copyText(PIX_KEY,this,$("#c_pixKey"))});
@@ -1113,7 +1123,7 @@ function rsvpSetup(px,tipo,doneTxt){
   });
 }
 rsvpSetup("","presenca","Nos vemos em 18 de abril de 2027, às 16h.");
-rsvpSetup("c_","cha_presenca","Nos vemos em 20 de fevereiro, às 15h, no Condomínio Parque das Águas.");
+rsvpSetup("c_","cha_presenca","Nos vemos em 20 de fevereiro, às 15h, no Salão Itapuaçu do Condomínio Parque das Águas.");
 
 /* ================= QUIZ E RANKING ================= */
 var qi=0,score=0,locked=false,t0=0,tEnd=0,saved=false;
@@ -1164,6 +1174,86 @@ $("#msgForm").addEventListener("submit",function(e){
   api("recado",{name:n||guest,text:t}).then(function(){$("#mText").value="";loadData()});
 });
 
+/* ================= PIX COM VALOR (BR Code estático + QR) =================
+   O "copia e cola" segue o padrão do Banco Central (EMV, CRC16). O QR é desenhado aqui mesmo,
+   sem serviço de fora (modo byte, correção M, versões 1 a 15). */
+var PIX_NOME = "TATIANA E PAULO", PIX_CIDADE = "SAO GONCALO";
+function emv(id,v){v=String(v);return id+(v.length<10?"0":"")+v.length+v}
+function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var k=0;k<8;k++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return("000"+c.toString(16).toUpperCase()).slice(-4)}
+function pixCode(valor){
+  var p=emv("00","01")+emv("26",emv("00","br.gov.bcb.pix")+emv("01",PIX_KEY))+emv("52","0000")+emv("53","986")+
+    (valor>0?emv("54",Number(valor).toFixed(2)):"")+emv("58","BR")+emv("59",PIX_NOME)+emv("60",PIX_CIDADE)+emv("62",emv("05","***"))+"6304";
+  return p+crc16(p);
+}
+var QR=(function(){
+  /* [EC por bloco, blocos g1, dados g1, blocos g2, dados g2] para a correção M */
+  var M=[null,[10,1,16,0,0],[16,1,28,0,0],[26,1,44,0,0],[18,2,32,0,0],[24,2,43,0,0],[16,4,27,0,0],[18,4,31,0,0],[22,2,38,2,39],
+    [22,3,36,2,37],[26,4,43,1,44],[30,1,50,4,51],[22,6,36,2,37],[22,8,37,1,38],[24,4,40,5,41],[24,5,41,5,42]];
+  function mul(x,y){var z=0;for(var i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z}
+  function rsDiv(d){var r=[],root=1,i,j;for(i=0;i<d;i++)r.push(0);r[d-1]=1;for(i=0;i<d;i++){for(j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r}
+  function rsRem(data,dv){var r=dv.map(function(){return 0});data.forEach(function(b){var f=b^r.shift();r.push(0);dv.forEach(function(c,i){r[i]^=mul(c,f)})});return r}
+  function make(text){
+    var bytes=[],i,j,v,t;
+    var u=unescape(encodeURIComponent(text));for(i=0;i<u.length;i++)bytes.push(u.charCodeAt(i));
+    for(v=1;v<=15;v++){t=M[v];if((t[1]*t[2]+t[3]*t[4])*8>=4+(v<10?8:16)+bytes.length*8)break}
+    if(v>15)throw new Error("texto longo demais para o QR");
+    t=M[v];var cap=t[1]*t[2]+t[3]*t[4],bits=[];
+    function put(val,n){for(var k=n-1;k>=0;k--)bits.push((val>>>k)&1)}
+    put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(function(b){put(b,8)});
+    put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+    var data=[];for(i=0;i<bits.length;i+=8){var b=0;for(j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+    for(i=0;data.length<cap;i++)data.push(i%2?0x11:0xEC);
+    /* blocos, correção e intercalação */
+    var blocks=[],ecs=[],dv=rsDiv(t[0]),pos=0,nb=t[1]+t[3];
+    for(i=0;i<nb;i++){var len=i<t[1]?t[2]:t[4],bl=data.slice(pos,pos+len);pos+=len;blocks.push(bl);ecs.push(rsRem(bl,dv))}
+    var all=[],mx=Math.max(t[2],t[4]);
+    for(i=0;i<mx;i++)blocks.forEach(function(bl){if(i<bl.length)all.push(bl[i])});
+    for(i=0;i<t[0];i++)ecs.forEach(function(e){all.push(e[i])});
+    /* matriz */
+    var n=v*4+17,mod=[],fn=[];
+    for(i=0;i<n;i++){mod.push([]);fn.push([]);for(j=0;j<n;j++){mod[i].push(false);fn[i].push(false)}}
+    function sf(x,y,d){mod[y][x]=d;fn[y][x]=true}
+    for(i=0;i<n;i++){sf(6,i,i%2===0);sf(i,6,i%2===0)}
+    [[3,3],[n-4,3],[3,n-4]].forEach(function(c){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var x=c[0]+dx,y=c[1]+dy,d=Math.max(Math.abs(dx),Math.abs(dy));if(x>=0&&x<n&&y>=0&&y<n)sf(x,y,d!==2&&d!==4)}});
+    if(v>1){var na=Math.floor(v/7)+2,st=Math.ceil((v*4+4)/(na*2-2))*2,al=[6];for(i=0,j=n-7;i<na-1;i++,j-=st)al.splice(1,0,j);
+      al.forEach(function(a,ai){al.forEach(function(b,bi){if((ai===0&&bi===0)||(ai===0&&bi===na-1)||(ai===na-1&&bi===0))return;
+        for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)sf(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)})})}
+    function fmt(mask){var d=mask,r=d,k;for(k=0;k<10;k++)r=(r<<1)^((r>>>9)*0x537);var b=((d<<10)|r)^0x5412;   // correção M = 00
+      function g(k){return((b>>>k)&1)!==0}
+      for(k=0;k<=5;k++)sf(8,k,g(k));sf(8,7,g(6));sf(8,8,g(7));sf(7,8,g(8));for(k=9;k<15;k++)sf(14-k,8,g(k));
+      for(k=0;k<8;k++)sf(n-1-k,8,g(k));for(k=8;k<15;k++)sf(8,n-15+k,g(k));sf(8,n-8,true)}
+    fmt(0);
+    if(v>=7){var r=v,k;for(k=0;k<12;k++)r=(r<<1)^((r>>>11)*0x1F25);var vb=(v<<12)|r;
+      for(k=0;k<18;k++){var bt=((vb>>>k)&1)!==0,a=n-11+k%3,b2=Math.floor(k/3);sf(a,b2,bt);sf(b2,a,bt)}}
+    var bi=0;
+    for(var right=n-1;right>=1;right-=2){if(right===6)right=5;
+      for(var vert=0;vert<n;vert++)for(j=0;j<2;j++){var x=right-j,up=((right+1)&2)===0,y=up?n-1-vert:vert;
+        if(!fn[y][x]&&bi<all.length*8){mod[y][x]=((all[bi>>>3]>>>(7-(bi&7)))&1)!==0;bi++}}}
+    var MASKS=[function(x,y){return(x+y)%2===0},function(x,y){return y%2===0},function(x){return x%3===0},function(x,y){return(x+y)%3===0},
+      function(x,y){return(Math.floor(x/3)+Math.floor(y/2))%2===0},function(x,y){return x*y%2+x*y%3===0},
+      function(x,y){return(x*y%2+x*y%3)%2===0},function(x,y){return((x+y)%2+x*y%3)%2===0}];
+    function apply(m){for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(!fn[y][x]&&MASKS[m](x,y))mod[y][x]=!mod[y][x]}
+    function penalty(){var p=0,x,y,run,dark=0;
+      for(y=0;y<n;y++){run=1;for(x=1;x<=n;x++){if(x<n&&mod[y][x]===mod[y][x-1])run++;else{if(run>=5)p+=run-2;run=1}}}
+      for(x=0;x<n;x++){run=1;for(y=1;y<=n;y++){if(y<n&&mod[y][x]===mod[y-1][x])run++;else{if(run>=5)p+=run-2;run=1}}}
+      for(y=0;y<n-1;y++)for(x=0;x<n-1;x++){var c=mod[y][x];if(c===mod[y][x+1]&&c===mod[y+1][x]&&c===mod[y+1][x+1])p+=3}
+      var P1=[1,0,1,1,1,0,1,0,0,0,0],P2=[0,0,0,0,1,0,1,1,1,0,1];
+      function hit(get){var a=true,b=true;for(var k=0;k<11;k++){var c=get(k)?1:0;if(c!==P1[k])a=false;if(c!==P2[k])b=false}return(a?1:0)+(b?1:0)}
+      for(y=0;y<n;y++)for(x=0;x<=n-11;x++)p+=40*hit(function(k){return mod[y][x+k]});
+      for(x=0;x<n;x++)for(y=0;y<=n-11;y++)p+=40*hit(function(k){return mod[y+k][x]});
+      for(y=0;y<n;y++)for(x=0;x<n;x++)if(mod[y][x])dark++;
+      p+=Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10;return p}
+    var best=0,bp=1e9;
+    for(var m=0;m<8;m++){apply(m);fmt(m);var pp=penalty();if(pp<bp){bp=pp;best=m}apply(m)}
+    apply(best);fmt(best);
+    return{size:n,version:v,mask:best,get:function(x,y){return mod[y][x]},_rs:function(d,k){return rsRem(d,rsDiv(k))}};
+  }
+  function svg(text,px){var q=make(text),n=q.size,b=4,d="";
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.get(x,y))d+="M"+(x+b)+","+(y+b)+"h1v1h-1z";
+    return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+2*b)+" "+(n+2*b)+'" width="'+px+'" height="'+px+'" shape-rendering="crispEdges" role="img" aria-label="QR code do Pix"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>'}
+  return{make:make,svg:svg};
+})();
+
 /* ================= CHÁ: ITENS (sem código de acesso desde 19/12) ================= */
 function chaLoad(){
   if(!API_URL){reserved={};localList("cha_item").forEach(function(x){reserved[x.item]=1});renderItems();return Promise.resolve(true)}
@@ -1178,42 +1268,87 @@ function renderItems(){
   ITEMS.forEach(function(it){
     if(it.room!==room){room=it.room;box.appendChild(el("h3","room",room))}
     var done=!!reserved[it.id],row=el("div","item"+(done?" done":"")),nm=el("span","nm",it.name);row.appendChild(nm);
-    if(it.url){var a=el("a","sug","ver sugestão");a.href=it.url;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Ver sugestão de "+it.name);nm.appendChild(a)}
+    var meta=el("span","meta");if(it.price)meta.appendChild(el("b",null,BRL.format(it.price)));
+    [it.url,it.url2].forEach(function(u,k){if(!u)return;if(meta.childNodes.length)meta.appendChild(document.createTextNode(" · "));
+      var a=el("a",null,it.url2?(k?"sugestão 2":"sugestão 1"):"ver sugestão");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Ver sugestão de "+it.name);meta.appendChild(a)});
+    nm.appendChild(meta);
     var b=el("button","btn sm",done?"Reservado":"Reservar");b.type="button";b.disabled=done;b.addEventListener("click",function(){openReserve(it)});
     row.appendChild(b);box.appendChild(row);
   });
 }
+/* ---------- reserva: de quem é o presente e valor mínimo ----------
+   Mínimo de R$ 50 por adulto (decisão dos noivos, 19/12/2026); criança não conta (Obs "criança" na aba Convidados). */
+var MIN_ADULTO=50;
 var rm=$("#c_rm"),curItem=null;
+function quem(){   // pessoas do convite que vão ao chá: [{id,nome,crianca}]
+  if(!me)return [];
+  return [{id:me.eu.id,nome:me.eu.nome,crianca:!!me.eu.crianca}].concat(depsFor("c_").map(function(d){return{id:d.id,nome:d.nome,crianca:!!d.crianca}}));
+}
+function marcados(){return quem().filter(function(p){var c=$('#c_rmWhoList input[value="'+p.id+'"]');return c&&c.checked})}
+function juntar(a){return a.length>1?a.slice(0,-1).join(", ")+" e "+a[a.length-1]:(a[0]||"")}
+function adultos(){return me?marcados().filter(function(p){return !p.crianca}).length:1}
+function minOk(){var it=curItem||{};return !it.price||it.price>=MIN_ADULTO*adultos()}
+function setWho(){
+  var it=curItem||{},n=adultos(),nt=$("#c_rmWhoNote"),ok=minOk();
+  if(!me){nt.textContent="";}
+  else{
+    var cri=marcados().length-n;
+    nt.textContent=!marcados().length?"Marque pelo menos uma pessoa.":
+      !ok?"Este item ("+BRL.format(it.price)+") dá para até "+Math.floor(it.price/MIN_ADULTO)+" adulto"+(Math.floor(it.price/MIN_ADULTO)>1?"s":"")+": o mínimo é "+BRL.format(MIN_ADULTO)+" por adulto. Desmarque alguém (essa pessoa pode dar outro item) ou escolha um item de pelo menos "+BRL.format(MIN_ADULTO*n)+".":
+      "Presente de "+n+" adulto"+(n>1?"s":"")+(cri>0?" e "+cri+" criança"+(cri>1?"s":""):"")+".";
+    nt.classList.toggle("warn",!ok||!marcados().length);
+  }
+  setPay();
+}
 function payNow(){var c=$('input[name="c_pay"]:checked');return c?c.value:"levar"}
+var pixAtual="";
 function setPay(){
-  var f=payNow(),it=curItem||{},card=it.card||CARD_URL,preco=it.price?" Valor sugerido: "+BRL.format(it.price)+".":"";
+  var f=payNow(),it=curItem||{},card=it.card||CARD_URL,v=it.price||0;
   $("#c_rmPix").hidden=f!=="pix";$("#c_rmCard").hidden=f!=="cartao";
-  $("#c_rmPixNote").textContent="Favorecido: Tatiana & Paulo. Abra o app do seu banco, cole a chave e informe o valor."+preco;
-  var a=$("#c_rmCardLink");a.hidden=!card;if(card)a.href=card;
-  $("#c_rmCardNote").textContent=card?"Abre a página de pagamento do Mercado Pago. Depois de pagar, volte aqui e toque no botão abaixo."+preco:"O pagamento com cartão chega em breve. Por enquanto, escolha Pix ou levar no dia.";
-  var b=$("#c_rmDone");b.disabled=f==="cartao"&&!card;
+  if(f==="pix"){
+    var code=pixCode(v);
+    if(code!==pixAtual){pixAtual=code;$("#c_rmPixCode").value=code;try{$("#c_rmQr").innerHTML=QR.svg(code,176)}catch(e){$("#c_rmQr").hidden=true}}
+    $("#c_rmPixLabel").textContent=v?"Pix copia e cola (já com "+BRL.format(v)+")":"Pix copia e cola";
+    $("#c_rmPixNote").textContent="No app do banco, escolha Pix copia e cola e cole o código, ou leia o QR com outro aparelho. Favorecido: Tatiana & Paulo.";
+  }
+  var a=$("#c_rmCardLink");a.hidden=!card;if(card)a.href=card;$("#c_rmCardCopy").hidden=!card||!v;
+  $("#c_rmCardNote").textContent=card?(v?"Na página do Mercado Pago, digite o valor de "+BRL.format(v)+". ":"")+"Depois de pagar, volte aqui e toque no botão abaixo.":"O pagamento com cartão chega em breve. Por enquanto, escolha Pix ou levar no dia.";
+  var b=$("#c_rmDone");b.disabled=(f==="cartao"&&!card)||!minOk()||(me&&!marcados().length);
   b.textContent=f==="pix"?"Já fiz o Pix, reservar":f==="cartao"?"Já paguei, reservar":"Reservar";
 }
 $$('input[name="c_pay"]').forEach(function(r){r.addEventListener("change",setPay)});
 $("#c_rmPixKey").value=PIX_KEY;
 $("#c_rmPixCopy").addEventListener("click",function(){copyText(PIX_KEY,this,$("#c_rmPixKey"))});
-function openReserve(it){curItem=it;lastFocus=document.activeElement;$("#c_rmTitle").textContent=it.name;$("#c_rmErr").hidden=true;$("#c_rmForm").hidden=false;$("#c_rmThanks").hidden=true;$('input[name="c_pay"][value="levar"]').checked=true;setPay();refreshNotes();rm.hidden=false;setTimeout(function(){$("#c_rmName").focus()},30)}
+$("#c_rmPixCodeCopy").addEventListener("click",function(){copyText(pixAtual,this,$("#c_rmPixCode"))});
+$("#c_rmCardCopy").addEventListener("click",function(){var v=(curItem||{}).price||0;copyText(v.toFixed(2).replace(".",","),this,null)});
+function openReserve(it){
+  curItem=it;lastFocus=document.activeElement;$("#c_rmTitle").textContent=it.name;$("#c_rmErr").hidden=true;$("#c_rmForm").hidden=false;$("#c_rmThanks").hidden=true;
+  $("#c_rmSub").textContent=it.price?"Valor de referência: "+BRL.format(it.price)+". O link é só uma sugestão: compre onde preferir.":"";
+  var gente=quem(),lst=$("#c_rmWhoList");lst.textContent="";
+  $("#c_rmNameBox").hidden=!!me;$("#c_rmWho").hidden=!me;
+  gente.forEach(function(p){var l=el("label"),i=el("input");i.type="checkbox";i.value=p.id;i.checked=true;i.addEventListener("change",setWho);
+    l.appendChild(i);l.appendChild(el("span",null,first(p.nome)+(p.crianca?" (criança)":"")));lst.appendChild(l)});
+  $('input[name="c_pay"][value="levar"]').checked=true;setWho();refreshNotes();rm.hidden=false;
+  setTimeout(function(){var f=me?$("#c_rmWhoList input"):$("#c_rmName");if(f)f.focus()},30);
+}
 function closeReserve(){rm.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $("#c_rmClose").addEventListener("click",closeReserve);
 rm.addEventListener("click",function(e){if(e.target===rm)closeReserve()});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!gm.hidden)closeGift();if(!rm.hidden)closeReserve()});
 $("#c_rmDone").addEventListener("click",function(){
-  var btn=this,name=$("#c_rmName").value.trim(),err=$("#c_rmErr");
+  var btn=this,err=$("#c_rmErr"),sel=marcados(),name=me?juntar(sel.map(function(p){return p.nome})):$("#c_rmName").value.trim();
+  if(me&&!sel.length){err.textContent="Marque de quem é o presente.";err.hidden=false;return}
   if(!me&&!twoWords(name)){err.textContent="Escreva seu nome e sobrenome.";err.hidden=false;$("#c_rmName").focus();return}
-  if(!name){$("#c_rmName").focus();return}
+  if(!minOk()){err.textContent="O valor deste item não chega ao mínimo de "+BRL.format(MIN_ADULTO)+" por adulto. Desmarque alguém ou escolha outro item.";err.hidden=false;return}
   if(reserved[curItem.id]){err.textContent="Alguém acabou de reservar este item. Escolha outro, por favor.";err.hidden=false;return}
   btn.disabled=true;
-  var forma=payNow(),payload={item:curItem.id,itemName:curItem.name,name:name,forma:forma};if(me&&myCode)payload.c=myCode;
+  var forma=payNow(),payload={item:curItem.id,itemName:curItem.name,name:name,forma:forma,valor:curItem.price||0,de:name,pessoas:adultos()};
+  if(me&&myCode)payload.c=myCode;
   api("cha_item",payload).then(function(r){
     btn.disabled=false;
     if(!r.ok){err.textContent=r.erro||"Não deu certo. Tente de novo.";err.hidden=false;chaLoad();return}
     reserved[curItem.id]=1;renderItems();
-    var t=$("#c_rmThanks");t.textContent="";t.appendChild(el("p",null,"Reservado, "+first(name)+"! "+curItem.name+" é seu. "+(forma==="levar"?"É só levar no dia 20 de fevereiro. ":"")+"Obrigado pelo carinho."));
+    var t=$("#c_rmThanks");t.textContent="";t.appendChild(el("p",null,"Reservado, "+first(me?me.eu.nome:name)+"! "+curItem.name+" é seu. "+(forma==="levar"?"É só levar no dia 20 de fevereiro. ":"")+"Obrigado pelo carinho."));
     if(r.local)t.appendChild(el("p","note","Prévia do site: a reserva ficou só neste aparelho."));
     $("#c_rmForm").hidden=true;t.hidden=false;
   });
